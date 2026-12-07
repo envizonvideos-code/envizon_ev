@@ -207,8 +207,24 @@
         aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
     <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-      <a href="/chargers/">Chargers</a><a href="/solutions/" aria-current="page">Solutions</a><a href="/partners/">Partners</a><a
-        href="/about/">About</a><a href="/contact/">Contact</a>
+      <!-- Chargers and Solutions open their sub-links in place (the desktop dropdowns), via the chevron button -->
+      <div class="mm-row"><a href="/chargers/">Chargers</a><button type="button" class="mm-toggle" aria-expanded="false"
+          aria-controls="mmChargers" aria-label="Show charger models"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="mm-sub" id="mmChargers" hidden>
+        <a href="/chargers/neo-60-120/">EnviQ Smart Series 60/120 kW</a>
+        <a href="/chargers/neo-180-240/">EnviQ Smart Series 180/240 kW</a>
+        <a href="/chargers/neo-360/">EnviQ Smart Series 360 kW</a>
+      </div>
+      <div class="mm-row"><a href="/solutions/" aria-current="page">Solutions</a><button type="button" class="mm-toggle" aria-expanded="false"
+          aria-controls="mmSolutions" aria-label="Show solutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="mm-sub" id="mmSolutions" hidden>
+        <a href="/solutions/#commercial">Commercial &amp; Retail</a>
+        <a href="/solutions/#fleets">Fleet &amp; Logistics</a>
+        <a href="/solutions/#public">Public Charging Networks</a>
+        <a href="/solutions/#highway">Highway &amp; Transport Corridors</a>
+        <a href="/solutions/#industrial">Industrial &amp; Infrastructure</a>
+      </div>
+      <a href="/partners/">Partners</a><a href="/about/">About</a><a href="/contact/">Contact</a>
       <button type="button" class="btn btn-primary" data-quote="GENERAL"><span class="bp-knob" aria-hidden="true"><svg
             class="bp-dots" viewBox="0 0 24 24">
             <circle style="--i:0" cx="4" cy="12" r="1.35" />

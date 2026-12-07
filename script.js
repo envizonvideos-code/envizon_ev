@@ -107,7 +107,14 @@ const header = document.getElementById('header'), subnav = document.querySelecto
 const burger = document.getElementById('burger'), mobileMenu = document.getElementById('mobileMenu');
 const setMenu = open => { burger.setAttribute('aria-expanded', open); mobileMenu.classList.toggle('open', open); header.classList.toggle('menu-open', open); };
 burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-mobileMenu.querySelectorAll('a, button').forEach(a => a.addEventListener('click', () => setMenu(false)));
+mobileMenu.querySelectorAll('a, [data-quote]').forEach(a => a.addEventListener('click', () => setMenu(false)));
+// Chargers / Solutions sub-links in the mobile menu open in place
+mobileMenu.querySelectorAll('.mm-toggle').forEach(b => b.addEventListener('click', () => {
+  const open = b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+}));
+mobileMenu.querySelectorAll('.mm-sub:has([aria-current])').forEach(sub => { sub.hidden = false; mobileMenu.querySelector(`[aria-controls="${sub.id}"]`).setAttribute('aria-expanded', 'true'); }); // the open page's group starts open
 
 // Background videos hold still for visitors who ask for reduced motion
 if (reduceMotion) document.querySelectorAll('video').forEach(v => v.pause());
@@ -225,14 +232,28 @@ const tour = sections.find(s => s.el.id === 'inside');
 if (tour) {
   const stage = tour.el.querySelector('.tour-stage'), mv = stage.querySelector('model-viewer'), count = tour.el.querySelector('.tour-count b');
   tour.onStep = k => {
-    // stacked (phones/tablets): every card is on screen at once, so hold one framed full view instead of zooming per chapter
-    const [orbit, target, fov] = tour.pinned === false ? ['24deg 78deg auto', 'auto', 'auto'] : tour.el.querySelector(`.tour-card [data-item="${k}"]`).dataset.cam.split('|');
+    // both layouts frame the chapter in view (stacked: the card swiped into view, see s.held)
+    const [orbit, target, fov] = tour.el.querySelector(`.tour-card [data-item="${k}"]`).dataset.cam.split('|');
     mv.setAttribute('camera-orbit', orbit); // attributes, so they apply before and after model-viewer upgrades
     mv.setAttribute('camera-target', target);
     mv.setAttribute('field-of-view', fov);
     count.textContent = String(k + 1).padStart(2, '0');
   };
   tour.onStep(Math.max(0, tour.step));
+  // narrow screens, or a pin dragged near an edge: a label that doesn't fit right of its pin goes to the roomier side, and wraps if still too wide
+  const fit = () => {
+    const sr = stage.getBoundingClientRect();
+    tour.el.querySelectorAll('.tour-hot.is-active').forEach(h => {
+      const lab = h.firstElementChild, r = h.getBoundingClientRect();
+      lab.style.maxWidth = lab.style.whiteSpace = '';
+      const w = lab.offsetWidth, right = sr.right - 8 - r.right - 30, left = r.left - 30 - sr.left - 8; // 30: the connector line
+      const flip = w > right && left > right, room = Math.max(flip ? left : right, 96);
+      h.classList.toggle('flip', flip);
+      if (w > room) { lab.style.maxWidth = room + 'px'; lab.style.whiteSpace = 'normal'; }
+    });
+  };
+  let fitting = 0;
+  mv.addEventListener('camera-change', () => { fitting ||= requestAnimationFrame(() => { fitting = 0; fit(); }); });
   // the library and the model load in idle time after the page, so the hero and its LCP image go first;
   // a spinner holds the stage until the model lands, and a failure just leaves the stage empty (the card carries the content)
   stage.classList.add('wait-3d');
