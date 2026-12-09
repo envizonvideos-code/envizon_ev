@@ -8,7 +8,8 @@
   --color-green-1: #d6f1db;  /* mint: text on dark, active tints */
   --color-green-2: #59a986;
   --color-green-3: #16b14c;  /* brand green: fills only on light */
-  --color-green-5: #183028;  /* ink */
+  --color-green-4: #24473b;  /* lifted surface: feature sections (mint text 8.6:1) */
+  --color-green-5: #183028;  /* ink; deepest surface (footer) */
   --color-green-6: #11231d;
   --color-green-7: #0e1c18;  /* dark surface */
   --color-lime: #71bf45;
@@ -21,8 +22,7 @@
   --dk-line: rgb(214 241 219 / .12);
   --pg-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --pg-ease-io: cubic-bezier(0.77, 0, 0.175, 1);
-  --bg-dark: var(--noise) 50% / 512px, var(--color-green-5); /* pair with background-blend-mode: overlay */
-  --gradient-brand-deep: linear-gradient(135deg, #052e1c, #07683a, #0c7a3d);
+  --bg-dark: var(--noise) 50% / 512px, var(--color-green-4); /* pair with background-blend-mode: overlay */
   --font-inter: 'fontInter', Arial, sans-serif;
   --font-head: 'fontAntiqueLegacy', 'fontInter', Arial, sans-serif;
   --h-header: 60px;
@@ -412,7 +412,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .picker-list button[aria-selected="true"] { border-color: var(--color-green-3); background: rgb(22 177 76 / .14); }
 .picker-list button[aria-selected="true"]::before { transform: none; }
 .picker-list button[aria-selected="true"]::after { opacity: 1; }
-.picker-list button[aria-selected="true"] :is(i, span) { color: var(--color-green-3); }
+.picker-list button[aria-selected="true"] :is(i, span) { color: var(--color-green-1); } /* brand green is under 4.5:1 on the lifted surface */
 .picker-list button[aria-selected="true"] b { color: #fff; }
 @media (hover: hover) {
   .picker-list button:not([aria-selected="true"]):hover { border-color: rgb(255 255 255 / .22); background: rgb(255 255 255 / .07); }
@@ -425,11 +425,11 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .pick { display: none; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); min-height: 560px; scroll-margin-top: calc(var(--h-header) + 24px); }
 .pick.is-active { display: grid; }
 /* the model's X-ray; the panel takes the image's own background so the render has no visible edge */
-.pick-img { position: relative; min-height: 460px; overflow: hidden; background: rgb(14 28 23); }
+.pick-img { position: relative; min-height: 460px; overflow: hidden; background: var(--color-green-5); }
 .pick-img img { position: absolute; inset: 28px 0 0; width: 100%; height: calc(100% - 28px); object-fit: contain; object-position: 50% 100%; }
 /* two cut-outs on one floor: same height, shared baseline, glow + shadows drawn here so the images stay clean */
 .pick-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; align-content: center; gap: clamp(12px, 3vw, 48px);
-  padding: 40px clamp(20px, 4vw, 64px) 28px; background: radial-gradient(55% 14% at 50% 80%, rgb(22 177 76 / .22), transparent 72%), rgb(14 28 23); }
+  padding: 40px clamp(20px, 4vw, 64px) 28px; background: radial-gradient(55% 14% at 50% 80%, rgb(22 177 76 / .22), transparent 72%), var(--color-green-5); }
 .pick-unit { display: grid; justify-items: center; gap: 16px; margin: 0; }
 .pick-pair img { position: static; width: 100%; height: clamp(300px, 34vw, 440px); object-fit: contain; object-position: 50% 100%;
   filter: drop-shadow(0 22px 14px rgb(0 0 0 / .45)); }
@@ -464,7 +464,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .why-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: var(--s-section); padding-bottom: 32px; }
 .why-anchor { display: block; position: relative; top: calc(var(--h-header) + 12px); height: 0; visibility: hidden; }
 .why-card { position: relative; isolation: isolate; contain: paint; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-block: 32px 56px; overflow: hidden; }
-.why-dim { position: absolute; inset: 0; z-index: 2; background: var(--color-green-5); opacity: var(--dim, 0); pointer-events: none; }
+.why-dim { position: absolute; inset: 0; z-index: 2; background: var(--color-green-4); opacity: var(--dim, 0); pointer-events: none; }
 .why-tiles { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
 .why-tile { display: flex; width: 48px; height: 48px; padding: 12px; border: 1px solid currentColor; border-radius: var(--r-sm); color: color-mix(in srgb, var(--color-green-1) 24%, var(--color-green-7)); transition: color .5s cubic-bezier(.85, 0, .15, 1), background-color .5s cubic-bezier(.85, 0, .15, 1), border-color .5s; }
 .why-tile svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -531,7 +531,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .step p { font-size: 14.5px; line-height: 1.5; color: var(--pg-muted); text-wrap: pretty; }
 .step-cta { justify-content: space-between; gap: 24px; padding: 24px; border-color: var(--color-green-5); color: var(--color-green-1); background: radial-gradient(70% 90% at 100% 0%, rgb(22 177 76 / .35), transparent 70%), var(--bg-dark); background-blend-mode: normal, overlay, normal; }
 .step-cta .step-txt { flex: 0; padding: 0; }
-.step-cta .step-n { color: var(--color-green-3); }
+.step-cta .step-n { color: var(--color-green-1); } /* brand green is under 4.5:1 on the lifted surface */
 .step-cta h3 { color: #fff; font-size: clamp(24px, 2.2vw, 32px); max-width: 16ch; }
 .step-cta p { color: var(--mint-muted); }
 .step-cta .btn { align-self: flex-start; }
@@ -543,7 +543,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 /* Partners CTA */
 .partners { position: relative; min-height: 80vh; display: flex; align-items: center; overflow: hidden; color: #fff; background: var(--bg-dark); background-blend-mode: overlay; }
 .partners-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.partners::after { content: ""; position: absolute; inset: 0; background: var(--noise) 50% / 512px, linear-gradient(90deg, rgb(24 48 40 / .88), rgb(24 48 40 / .35)); background-blend-mode: overlay, normal; }
+.partners::after { content: ""; position: absolute; inset: 0; background: var(--noise) 50% / 512px, linear-gradient(90deg, rgb(36 71 59 / .88), rgb(36 71 59 / .35)); background-blend-mode: overlay, normal; }
 /* tall screens crop the wide photos to a slice: keep the branded charger (right side) in that slice */
 @media (max-aspect-ratio: 1/1) { .hero-video { object-position: 88% 50%; } .partners-bg { object-position: 86% 50%; } }
 .partners-in { position: relative; z-index: 1; width: 100%; padding-block: var(--s-section); }
@@ -579,7 +579,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .faq-panel { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: start; gap: 16px; padding: 28px; border-radius: var(--r-lg); background: var(--bg-dark); background-blend-mode: overlay; color: var(--color-green-1); }
 .faq-panel-media { position: absolute; inset: 0; z-index: -1; }
 .faq-panel-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
-.faq-panel-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(24 48 40 / .92) 20%, rgb(24 48 40 / .55)); }
+.faq-panel-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(36 71 59 / .92) 20%, rgb(36 71 59 / .55)); }
 .faq-mark { height: 24px; width: auto; }
 .faq-panel-title { margin-bottom: 6px; font: 300 26px/1.15 var(--font-head); letter-spacing: -.02em; color: #fff; }
 .faq-panel p:not(.faq-panel-title) { max-width: 24rem; font-size: 14.5px; line-height: 1.5; opacity: .82; }
@@ -1047,7 +1047,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 /* Anatomy: numbered pins on the render, matching list; hovering a row lights its pin */
 .anat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 5vw, 96px); }
 /* the family's top-rating cut-out on the picker's dark floor; pins are % of the image box */
-.anat-fig { display: grid; grid-template-columns: min(100%, 380px); justify-content: center; overflow: hidden; padding-block: 24px 12px; border-radius: var(--r-lg); background: radial-gradient(45% 6% at 50% 96%, rgb(22 177 76 / .28), transparent 72%), rgb(14 28 23); }
+.anat-fig { display: grid; grid-template-columns: min(100%, 380px); justify-content: center; overflow: hidden; padding-block: 24px 12px; border-radius: var(--r-lg); background: radial-gradient(45% 6% at 50% 96%, rgb(22 177 76 / .28), transparent 72%), var(--color-green-5); }
 .anat-fig > img, .anat-pins { grid-area: 1 / 1; }
 .anat-fig > img { width: 100%; height: auto; filter: drop-shadow(0 22px 14px rgb(0 0 0 / .45)); }
 .anat-pins { position: relative; }
