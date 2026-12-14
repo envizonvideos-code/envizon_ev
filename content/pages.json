@@ -938,16 +938,10 @@
       "sections": [
         {
           "type": "hero",
-          "title": "DC charging solutions for every scale.",
-          "sub": "From compact commercial installations to high-power charging infrastructure, Envizon EV offers a comprehensive range of DC charging solutions.",
+          "title": "DC fast charging. Built to scale.",
+          "sub": "60 to 360 kW dual-output CCS2 chargers, made in India.",
           "lineupTitle": "Pick a power level.",
-          "lineupIntro": "Six power levels on one platform, grouped by where vehicles stop. Bars are drawn to scale.",
-          "chips": [
-            "CCS2 · 2 guns",
-            "≥ 95% peak efficiency",
-            "OCPP 1.6J",
-            "IP55 · Made in India"
-          ],
+          "lineupIntro": "Six outputs on one platform, drawn to scale.",
           "ctas": [
             {
               "label": "Get a Quote",
@@ -1498,7 +1492,6 @@
         {
           "type": "cards",
           "id": "services",
-          "tone": "soft",
           "cols": 4,
           "title": "Four connected services. One complete charging ecosystem.",
           "items": [
@@ -1637,7 +1630,7 @@
         {
           "type": "hero",
           "title": "Growing together. Powering the future.",
-          "sub": "The EV market offers opportunities across technology, manufacturing, infrastructure and mobility. We connect manufacturers, technology partners and distribution networks to expand reach and speed up adoption.",
+          "sub": "Partner with Envizon EV across distribution, turnkey delivery and charge-point operations to scale fast charging in your territory.",
           "chips": [
             "Dealers & distributors",
             "Regional partners",

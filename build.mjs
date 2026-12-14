@@ -82,7 +82,7 @@ function lineupHero(s) {
     const inner = `${kwBar(it.kw)}<b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
     return `<li>${it.quote ? `<button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="${esc(it.quote)}" aria-label="${esc(`${it.kw}, ${it.label}: request specifications`)}">${inner}</button>` : `<a class="lu-item" href="${esc(it.href)}" aria-label="${esc(`${it.kw}, ${it.label}: view specifications`)}">${inner}</a>`}</li>`;
   };
-  // first screen = copy + facts left, the charger right (cropped to the cabinet, inside the grid); the power ladder is its own band below
+  // first screen = dark green hero (copy left, trio of chargers right); power ladder sits below as its own crisp white section
   return `<section class="page-hero lu-hero" id="top">
   <div class="wrap lu-in">
     <div class="lu-top">
@@ -94,6 +94,10 @@ function lineupHero(s) {
       </div>
       ${s.units ? `<figure class="lu-media lu-trio">${s.units.map(kw => unitImg(kw, `Envizon EnviQ Smart Series ${kw} kW DC fast charger`, 'fetchpriority="high"')).join('')}</figure>` : ''}
     </div>
+  </div>
+</section>
+<section class="block lu-ladder-sec">
+  <div class="wrap">
     <div class="lu-ladder">
       ${s.lineupTitle ? `<div class="lu-head"><h2>${esc(s.lineupTitle)}</h2>${s.lineupIntro ? `<p>${esc(s.lineupIntro)}</p>` : ''}</div>` : ''}
       <div class="lu-stage">${s.lineup.map(g => `<div class="lu-group" style="--n:${g.items.length}"><p class="lu-g">${icon(g.icon)}${esc(g.group)}</p><ul>${g.items.map(item).join('')}</ul></div>`).join('')}</div>
@@ -312,14 +316,34 @@ const PINS = {
 const ml = v => esc(v).replace(/\n/g, '<br>');
 const LINEUP = P.pages.find(p => p.route === 'chargers')?.sections.find(s => s.lineup)?.lineup.flatMap(g => g.items) || [];
 
+const PROT_ICON = {
+  'Under-voltage': 'voltdn',
+  'Over-voltage': 'voltup',
+  'Over-current': 'current',
+  'Short circuit': 'short',
+  'Residual current': 'earth',
+  'Surge': 'surge',
+  'Over-temperature': 'temp',
+  'Insulation fault': 'shield',
+  'Emergency stop': 'estop',
+};
+const statIcon = k => /kW|output/i.test(k) && !/gun/i.test(k) ? 'bolt' : /current/i.test(k) ? 'current' : /efficien/i.test(k) ? 'trend' : /gun/i.test(k) ? 'plug' : 'shield';
+
 function productPage(p) {
   const quote = { label: 'Request a Quote', type: 'PRODUCT_QUOTE', product: p.name };
   const kwTxt = `${p.stats[0][0]} kW`;
-  const cur = specVal(p, 'Output Current per Gun'), kva = specVal(p, 'Input Power Requirement').match(/Max (\d+) kVA/)[1];
+  const cur = specVal(p, 'Output Current per Gun'), curNums = cur.match(/\d+/g).map(Number), kva = specVal(p, 'Input Power Requirement').match(/Max (\d+) kVA/)[1];
+  const curVal = /boost/i.test(cur) ? curNums.join(' / ') : String(Math.max(...curNums));
+  const curLbl = /boost/i.test(cur) ? 'Rated / boost' : curNums.length > 1 ? 'Max per gun' : 'Per gun';
   const shown = p.stats.map(s => s[1]).join(' | ');
-  const figs = [['150–1000', 'V DC output voltage', /volt/i], [cur.match(/\d+/g).join(' / '), /boost/i.test(cur) ? 'A per gun, rated / boost' : 'A per gun', /current/i], [kva, 'kVA max input', /input/i],
-    [specVal(p, 'Power Factor').match(/[\d.]+/)[0], 'Power factor at full load', /factor/i], [specVal(p, 'Peak Efficiency').replace(/\s*\*$/, ''), 'Peak efficiency', /efficien/i], [p.stats[0][0], 'kW max output', /kW/]]
-    .filter(f => !f[2].test(shown)).slice(0, 4); // the hero stats already show the rest
+  const figs = [
+    ['150–1000', 'V DC', 'Output voltage', 'voltage', .92, /volt/i],
+    [curVal, 'A', curLbl, 'current', Math.min(1, Math.max(...curNums) / 400), /current/i],
+    [kva, 'kVA', 'Max input', 'grid', Math.min(1, Number(kva) / 420), /input/i],
+    [specVal(p, 'Power Factor').match(/[\d.]+/)[0], 'PF', 'Power factor', 'gauge', .99, /factor/i],
+    [specVal(p, 'Peak Efficiency').replace(/\s*%?\s*\*$/, ''), '%', 'Peak efficiency', 'trend', .95, /efficien/i],
+    [p.stats[0][0], 'kW', 'Max output', 'bolt', 1, /kW/],
+  ].filter(f => !f[5].test(shown)).slice(0, 4); // the hero stats already show the rest
   const links = [['Overview', '#overview'], ['Features', '#features'], ['Power', '#power'], ['Build', '#build'], ['Specifications', '#specs'], ['Protection', '#protection'], ['Applications', '#use-cases'], ['FAQ', '#faq']];
   const pins = PINS[p.slug], top = p.stats[0][0].match(/\d+/g).pop();
   if (pins?.length !== ANATOMY.length) throw new Error(`PINS["${p.slug}"] needs ${ANATOMY.length} points (build.mjs)`);
@@ -334,7 +358,7 @@ function productPage(p) {
       <p class="page-sub hero-reveal">${esc(p.tagline)}</p>
       <div class="cta-row hero-reveal">${btn(quote, { dark: true, large: true })}${btn({ label: 'See specifications', href: '#specs' }, { dark: true })}</div>
     </div>
-    <dl class="pd-stats hero-reveal">${p.stats.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <dl class="pd-stats hero-reveal">${p.stats.map(([v, k]) => `<div><span class="pd-stat-ico">${icon(statIcon(k))}</span><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </div>
 </section>`,
     subnav(links, quote),
@@ -346,7 +370,7 @@ function productPage(p) {
     section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>
 <div class="feats">${p.features.map(f => `<article class="feat">${f.image ? `<figure class="feat-img"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" width="1200" height="1200"></figure>` : ''}${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
     section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power and output</h2></div>${btn(quote, { dark: true })}</div>
-<dl class="figs">${figs.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`),
+<dl class="figs">${figs.map(([v, u, k, ic, fill]) => `<div class="fig-card" style="--fill:${fill.toFixed(2)}"><span class="fig-top">${icon(ic)}<span class="fig-unit">${esc(u)}</span></span><dd>${esc(v)}</dd><dt>${esc(k)}</dt><span class="fig-bar" aria-hidden="true"><i></i></span></div>`).join('')}</dl>`),
     section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">One galvanised steel cabinet holds the power and control assembly and both guns, the same at either rating.</p></div></div>
 <div class="build">
   ${pair(p, { cls: 'build-fig', quote: false, caps: false })}
@@ -364,10 +388,10 @@ function productPage(p) {
     <p class="spec-note">Specifications may change. All values are nominal unless stated otherwise. De-rating applies above 55 °C ambient. *Peak efficiency is stated under nominal conditions; during a charging session, actual efficiency depends on the vehicle's charging profile.</p>
   </div>
 </div>`),
-    section({ id: 'protection', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Electrical protection</h2><p class="head-note">${p.protections.length} protections on every unit, built in rather than added on.</p></div></div>
+    section({ id: 'protection', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Electrical protection</h2><p class="head-note">${p.protections.length} built-in safeguards on every unit.</p></div></div>
 <div class="prot">
-  <ul class="prot-list">${p.protections.map((x, i) => `<li>${esc(x)}</li>`).join('')}</ul>
-  <dl class="prot-facts">${[['Isolation', 'Isolation']].map(([k, n]) => `<div><dt>${k}</dt><dd>${esc(specVal(p, n))}</dd></div>`).join('')}</dl>
+  <ul class="prot-list">${p.protections.map(x => `<li><span class="prot-ico">${icon(PROT_ICON[x] || 'shield')}</span><span class="prot-name">${esc(x)}</span><span class="prot-dot" aria-hidden="true"></span></li>`).join('')}</ul>
+  <dl class="prot-facts">${[['Isolation', specVal(p, 'Isolation')], ['Impact protection', specVal(p, 'Mechanical Impact Protection')], ['Emergency stop', specVal(p, 'Emergency Push Button')], ['Standards', specVal(p, 'Compliance & Standards').replace(/\n/g, ' · ')]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </div>`),
     section({ id: 'use-cases', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Applications</h2></div>${btn({ label: 'All solutions', href: '/solutions/' })}</div>
 <ul class="apps">${p.useCases.map(u => {

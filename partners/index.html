@@ -260,7 +260,7 @@
           </svg><i class="bp-spin"><b></b><b></b><b></b></i></span><span class="bp-label">Become a Partner</span></button><a class="btn btn-glass" href="#models">See the models <em>→</em></a></div>
     </div>
     <div class="hero-foot">
-      <p class="hero-tagline">The EV market offers opportunities across technology, manufacturing, infrastructure and mobility. We connect manufacturers, technology partners and distribution networks to expand reach and speed up adoption.</p>
+      <p class="hero-tagline">Partner with Envizon EV across distribution, turnkey delivery and charge-point operations to scale fast charging in your territory.</p>
       <ul class="page-facts" aria-label="At a glance"><li>Dealers &amp; distributors</li><li>Regional partners</li><li>Technology partners</li><li>Charge-point operations</li></ul>
     </div>
   </div>
@@ -649,30 +649,28 @@
         <h2 id="quote-title">Talk to an Expert</h2>
         <p class="sub">Tell us about your site and we'll recommend the right charging setup.</p>
         <div class="fields">
-          <label>Full name<input name="name" autocomplete="name" required></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,15}"
+          <label><span>Full name <abbr class="req" title="required">*</abbr></span><input name="name" autocomplete="name" placeholder="Your full name" required></label>
+          <label><span>Phone <abbr class="req" title="required">*</abbr></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,15}" placeholder="+91 98765 43210"
               required></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required></label>
-          <label>City<input name="city" autocomplete="address-level2"></label>
-          <label>Enquiry type<select name="type" id="quoteType">
+          <label><span>Email <abbr class="req" title="required">*</abbr></span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label><span>City</span><input name="city" autocomplete="address-level2" placeholder="e.g. Bengaluru"></label>
+          <label><span>Enquiry type</span><select name="type" id="quoteType">
               <option value="PRODUCT_QUOTE">Charger quote</option>
               <option value="SITE_ASSESSMENT">Site assessment</option>
               <option value="FLEET">Fleet charging</option>
               <option value="PARTNERSHIP">Partnership</option>
               <option value="GENERAL" selected>General enquiry</option>
             </select></label>
-          <label>Charger interest<select name="charger" id="quoteCharger">
+          <label><span>Charger interest</span><select name="charger" id="quoteCharger">
               <option>Not sure yet</option>
               <option>EnviQ Smart Series 60/120 kW</option>
               <option>EnviQ Smart Series 180/240 kW</option>
               <option>EnviQ Smart Series 360 kW</option>
               <option>EnviQ Smart Series 480 kW</option>
             </select></label>
-          <label class="full">Tell us about your site<textarea name="message" rows="3"></textarea></label>
-          <label class="check full"><input type="checkbox" name="consent" required> I agree to be contacted by Envizon
-            EV Solutions about this enquiry. See our <a href="/privacy/">Privacy Policy</a>.</label>
-          <label class="check full"><input type="checkbox" name="marketing"> Send me occasional product and service
-            updates.</label>
+          <label class="full"><span>Tell us about your site</span><textarea name="message" rows="3" placeholder="Site location, vehicle mix, parking bays or power supply available..."></textarea></label>
+          <label class="check full"><input type="checkbox" name="consent" required><span>I agree to be contacted by Envizon EV Solutions about this enquiry. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+          <label class="check full"><input type="checkbox" name="marketing"><span>Send me occasional product and service updates.</span></label>
         </div>
         <p class="form-error" id="formError" role="alert"></p>
         <button type="submit" class="btn btn-primary" id="quoteSubmit"><span class="bp-knob" aria-hidden="true"><svg

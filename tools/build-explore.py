@@ -66,7 +66,7 @@ def main():
         row_w = sum(i.width for i in ims) + GAP * (len(ims) - 1)
         s = min(2.2, (CH - 140) / max(i.height for i in ims), (CW - 100 - GAP * (len(ims) - 1)) / (row_w - GAP * (len(ims) - 1)))
         ims = [i.resize((round(i.width * s), round(i.height * s)), Image.LANCZOS) for i in ims]
-        canvas = Image.new('RGBA', (CW, CH), (14, 28, 24, 255))
+        canvas = Image.new('RGBA', (CW, CH), (244, 248, 245, 255))
         x = (CW - (sum(i.width for i in ims) + GAP * (len(ims) - 1))) // 2
         for i in ims:
             canvas.alpha_composite(i, (x, (CH - i.height) // 2)); x += i.width + GAP

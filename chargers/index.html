@@ -245,8 +245,8 @@
   <div class="wrap lu-in">
     <div class="lu-top">
       <div class="lu-copy">
-        <h1 class="page-title"><span class="ln"><span>DC charging solutions for every scale.</span></span></h1>
-        <p class="page-sub hero-reveal">From compact commercial installations to high-power charging infrastructure, Envizon EV offers a comprehensive range of DC charging solutions.</p>
+        <h1 class="page-title"><span class="ln"><span>DC fast charging.</span></span><span class="ln"><span>Built to scale.</span></span></h1>
+        <p class="page-sub hero-reveal">60 to 360 kW dual-output CCS2 chargers, made in India.</p>
         <div class="cta-row hero-reveal"><button type="button" class="btn btn-primary btn-lg" data-quote="PRODUCT_QUOTE"><span class="bp-knob" aria-hidden="true"><svg
             class="bp-dots" viewBox="0 0 24 24">
             <circle style="--i:0" cx="4" cy="12" r="1.35" />
@@ -259,12 +259,16 @@
           </svg><svg class="bp-ico">
             <use href="#i-quote" />
           </svg><i class="bp-spin"><b></b><b></b><b></b></i></span><span class="bp-label">Get a Quote</span></button><button type="button" class="btn btn-glass" data-quote="GENERAL">Talk to an Expert</button></div>
-        <ul class="lu-facts hero-reveal" aria-label="At a glance"><li>CCS2 · 2 guns</li><li>≥ 95% peak efficiency</li><li>OCPP 1.6J</li><li>IP55 · Made in India</li></ul>
+        
       </div>
       <figure class="lu-media lu-trio"><img src="/assets/img/products/neo-120.webp" alt="Envizon EnviQ Smart Series 120 kW DC fast charger" width="1000" height="1600" fetchpriority="high"><img src="/assets/img/products/neo-240.webp" alt="Envizon EnviQ Smart Series 240 kW DC fast charger" width="1000" height="1600" fetchpriority="high"><img src="/assets/img/products/neo-360.webp" alt="Envizon EnviQ Smart Series 360 kW DC fast charger" width="1000" height="1600" fetchpriority="high"></figure>
     </div>
+  </div>
+</section>
+<section class="block lu-ladder-sec">
+  <div class="wrap">
     <div class="lu-ladder">
-      <div class="lu-head"><h2>Pick a power level.</h2><p>Six power levels on one platform, grouped by where vehicles stop. Bars are drawn to scale.</p></div>
+      <div class="lu-head"><h2>Pick a power level.</h2><p>Six outputs on one platform, drawn to scale.</p></div>
       <div class="lu-stage"><div class="lu-group" style="--n:2"><p class="lu-g"><svg class="ico" aria-hidden="true"><use href="#u-office"/></svg>Urban and commercial</p><ul><li><a class="lu-item" href="/chargers/neo-60-120/" aria-label="60 kW, Urban charging: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.125"></span><b>60 kW</b><small>Urban charging</small></a></li><li><a class="lu-item" href="/chargers/neo-60-120/" aria-label="120 kW, Commercial sites: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.250"></span><b>120 kW</b><small>Commercial sites</small></a></li></ul></div><div class="lu-group" style="--n:2"><p class="lu-g"><svg class="ico" aria-hidden="true"><use href="#u-depot"/></svg>Fleet and highway</p><ul><li><a class="lu-item" href="/chargers/neo-180-240/" aria-label="180 kW, Fleet depots: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.375"></span><b>180 kW</b><small>Fleet depots</small></a></li><li><a class="lu-item" href="/chargers/neo-180-240/" aria-label="240 kW, Highway sites: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.500"></span><b>240 kW</b><small>Highway sites</small></a></li></ul></div><div class="lu-group" style="--n:2"><p class="lu-g"><svg class="ico" aria-hidden="true"><use href="#u-site"/></svg>Larger hubs</p><ul><li><a class="lu-item" href="/chargers/neo-360/" aria-label="360 kW, Larger charging hubs: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.750"></span><b>360 kW</b><small>Larger charging hubs</small></a></li><li><button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 480 kW" aria-label="480 kW, High-capacity sites: request specifications"><span class="kwbar" aria-hidden="true" style="--h:1.000"></span><b>480 kW</b><small>High-capacity sites, specs on request</small></button></li></ul></div></div>
     </div>
   </div>
@@ -657,30 +661,28 @@
         <h2 id="quote-title">Talk to an Expert</h2>
         <p class="sub">Tell us about your site and we'll recommend the right charging setup.</p>
         <div class="fields">
-          <label>Full name<input name="name" autocomplete="name" required></label>
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,15}"
+          <label><span>Full name <abbr class="req" title="required">*</abbr></span><input name="name" autocomplete="name" placeholder="Your full name" required></label>
+          <label><span>Phone <abbr class="req" title="required">*</abbr></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,15}" placeholder="+91 98765 43210"
               required></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required></label>
-          <label>City<input name="city" autocomplete="address-level2"></label>
-          <label>Enquiry type<select name="type" id="quoteType">
+          <label><span>Email <abbr class="req" title="required">*</abbr></span><input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <label><span>City</span><input name="city" autocomplete="address-level2" placeholder="e.g. Bengaluru"></label>
+          <label><span>Enquiry type</span><select name="type" id="quoteType">
               <option value="PRODUCT_QUOTE">Charger quote</option>
               <option value="SITE_ASSESSMENT">Site assessment</option>
               <option value="FLEET">Fleet charging</option>
               <option value="PARTNERSHIP">Partnership</option>
               <option value="GENERAL" selected>General enquiry</option>
             </select></label>
-          <label>Charger interest<select name="charger" id="quoteCharger">
+          <label><span>Charger interest</span><select name="charger" id="quoteCharger">
               <option>Not sure yet</option>
               <option>EnviQ Smart Series 60/120 kW</option>
               <option>EnviQ Smart Series 180/240 kW</option>
               <option>EnviQ Smart Series 360 kW</option>
               <option>EnviQ Smart Series 480 kW</option>
             </select></label>
-          <label class="full">Tell us about your site<textarea name="message" rows="3"></textarea></label>
-          <label class="check full"><input type="checkbox" name="consent" required> I agree to be contacted by Envizon
-            EV Solutions about this enquiry. See our <a href="/privacy/">Privacy Policy</a>.</label>
-          <label class="check full"><input type="checkbox" name="marketing"> Send me occasional product and service
-            updates.</label>
+          <label class="full"><span>Tell us about your site</span><textarea name="message" rows="3" placeholder="Site location, vehicle mix, parking bays or power supply available..."></textarea></label>
+          <label class="check full"><input type="checkbox" name="consent" required><span>I agree to be contacted by Envizon EV Solutions about this enquiry. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+          <label class="check full"><input type="checkbox" name="marketing"><span>Send me occasional product and service updates.</span></label>
         </div>
         <p class="form-error" id="formError" role="alert"></p>
         <button type="submit" class="btn btn-primary" id="quoteSubmit"><span class="bp-knob" aria-hidden="true"><svg

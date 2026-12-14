@@ -21,10 +21,13 @@ if (lenis) {
 
 // Preloader: slow, smooth typing -> EV toggle switch -> pill engulfs text -> full-height color-shift zoom reveal
 const curtain = document.getElementById('curtain');
-if (!curtain || reduceMotion) {
+let introSeen = false;
+try { introSeen = sessionStorage.getItem('ev_intro_seen') === '1'; } catch {}
+if (!curtain || reduceMotion || introSeen) {
   curtain?.classList.add('done');
   document.body.classList.add('ready');
 } else {
+  try { sessionStorage.setItem('ev_intro_seen', '1'); } catch {}
   document.body.classList.add('curtain-lock');
   lenis?.stop();
   const caret = document.getElementById('cCaret');
@@ -452,7 +455,7 @@ for (const a of document.querySelectorAll('.anat')) {
 }
 document.querySelectorAll('.block .head-row, .sol-row, .picker, .why-intro, .step, .faq-intro, .faq-item, .faq-panel, .partners-in, .card, .pcard, .seg, .row, .stage, .feat, .spec-group, .flow li, .callout, .anat-list li, .figs > div, .prot-list li, .app, .rng, .lu-ladder').forEach((el, i) => {
   el.classList.add('reveal');
-  el.style.transitionDelay = (i % 4) * 70 + 'ms';
+  el.style.transitionDelay = (i % 4) * 40 + 'ms';
   io.observe(el);
 });
 whyCards.forEach(c => io.observe(c));
@@ -490,7 +493,7 @@ solDots.forEach((b, i) => b.addEventListener('click', () => pickSol(i)));
 // Dark surfaces: a liquid light follows the cursor. The lead blob is quick, the trail blob lags, both stretch along
 // the motion; only the innermost dark surface under the pointer lights up. Mouse only, never with reduced motion.
 if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const hosts = all('.dark, .why-sec, .why-card, .inside .sticky, .partners, .footer, .faq-panel, .step-cta');
+  const hosts = all('.dark, .inside:not(.explode) .sticky, .partners, .footer, .faq-panel, .step-cta');
   hosts.forEach(h => {
     h.classList.add('fx-host');
     if (getComputedStyle(h).position === 'static') h.style.position = 'relative';
